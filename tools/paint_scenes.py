@@ -192,21 +192,6 @@ def lake():
     save(rgb, "lake.webp")
 
 
-def forest():
-    w, h = 2400, 1500
-    s, r = Scene(w, h, .97, .90, 41), random.Random(9)
-    s.land(ridge(w, 1080, 90, 3), .83, 7, None, trees(r, [(0, w, 60)], 260, 520))
-    s.mist(1000, 320, .75, 42)
-    s.land(ridge(w, 1230, 70, 6), .66, 4, None, trees(r, [(0, 850, 15), (1600, w, 15)], 420, 760))
-    s.mist(1150, 260, .8, 43)
-    edge = np.abs(np.arange(w) / w - .5) * 2
-    s.land(1440 - 170 * edge ** 2, .40, 2, None, trees(r, [(-60, 430, 7), (1990, 2460, 7)], 700, 1080))
-    s.mist(1420, 170, .95, 44)
-    s.mist(1560, 170, 2.2, 45, .955)
-    s.mist(-60, 220, 2, 46, .955)
-    save(s.colour(), "forest.webp")
-
-
 def dusk():
     w, h, shore = 2400, 1300, 800
     s, r = Scene(w, h, .97, .52, 61), random.Random(14)
@@ -235,7 +220,7 @@ def dusk():
 
 
 def banners():
-    """Wide scenes for the top of the Projects and Interests pages."""
+    """Wide scenes for the top of the Projects, Photos and Blog pages."""
     w, h = 2400, 1000
     s, r = Scene(w, h, .74, .97, 101), random.Random(6)
     s.land(ridge(w, 560, 360, 21), .76, 6, (260, 640))
@@ -243,7 +228,7 @@ def banners():
     s.mist(600, 110, .8, 102)
     s.land(ridge(w, 860, 260, 27), .40, 2, (640, 930), trees(r, [(0, 900, 24), (1500, w, 24)], 90, 200))
     s.mist(900, 130, .95, 103)
-    s.mist(1060, 150, 2.4, 104, .955)
+    s.mist(1060, 120, 5, 104, .955)
     save(s.colour(), "valley.webp")
 
     s, r = Scene(w, h, .58, .95, 111), random.Random(17)
@@ -253,8 +238,18 @@ def banners():
     s.mist(650, 90, .8, 113)
     s.land(ridge(w, 860, 130, 52), .34, 1.8, (760, 960), trees(r, [(0, 760, 24)], 90, 190) + trees(r, [(1800, w, 18)], 170, 360))
     s.mist(900, 110, .9, 114)
-    s.mist(1060, 150, 2.4, 115, .955)
+    s.mist(1060, 120, 5, 115, .955)
     save(s.colour(), "moonrise.webp")
+
+    s, r = Scene(w, h, .86, .95, 121), random.Random(23)
+    s.land(ridge(w, 760, 90, 3), .80, 7, None, trees(r, [(0, w, 46)], 150, 330))
+    s.mist(700, 200, .75, 122)
+    s.land(ridge(w, 850, 70, 6), .62, 4, None, trees(r, [(1250, w, 20)], 300, 560))
+    s.mist(800, 160, .8, 123)
+    s.land(ridge(w, 960, 60, 9), .36, 2, None, trees(r, [(1820, 2460, 11)], 480, 820))
+    s.mist(930, 110, .95, 124)
+    s.mist(1060, 120, 5, 125, .955)
+    save(s.colour(), "clearing.webp")
 
 
 def covers():
@@ -312,4 +307,4 @@ def drifting_mist():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    lake(), forest(), dusk(), banners(), covers(), grain(), drifting_mist()
+    lake(), dusk(), banners(), covers(), grain(), drifting_mist()

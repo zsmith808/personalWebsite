@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos by Zach</title>
+<meta name="description" content="Photos taken by Zach.">
+<meta name="theme-color" content="#b4bbb9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23aab2b0'/%3E%3Cpath d='M16 4l7 12h-4l6 9H7l6-9H9z' fill='%23151c1e'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="images/moonrise.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Mulish:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="photos">
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <a class="home" href="index.html">Zach</a>
+  <a href="projects.html">Projects</a>
+  <a href="photos.html" aria-current="page">Photos</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<main id="main">
+  <h1>Photos</h1>
+  <p class="note">Sample pictures. Zach’s own photos will go here.</p>
+  <ul class="gallery">
+    <li class="wide"><button type="button"><img src="images/lake.webp" alt="A boat with a lantern on a misty lake" loading="lazy"></button></li>
+    <li><button type="button"><img src="images/cover-cabin.webp" alt="A cabin with one lit window among misty pines" loading="lazy"></button></li>
+    <li><button type="button"><img src="images/cover-ridge.webp" alt="Mountain ridges fading into mist" loading="lazy"></button></li>
+    <li class="wide"><button type="button"><img src="images/dusk.webp" alt="A lake shore at dusk with one light" loading="lazy"></button></li>
+  </ul>
+</main>
+<footer>
+  <a href="blog.html">Next: Blog</a>
+</footer>
+<dialog id="viewer" aria-label="Photo">
+  <img src="data:," alt="">
+  <form method="dialog"><button class="button">Close</button></form>
+</dialog>
+<script>
+  // Open a photo large. Escape, the Close button or a click outside the photo closes it.
+  const viewer = document.getElementById("viewer");
+  const large = viewer.querySelector("img");
+  for (const button of document.querySelectorAll(".gallery button")) {
+    button.addEventListener("click", () => {
+      const photo = button.querySelector("img");
+      large.src = photo.src;
+      large.alt = photo.alt;
+      viewer.showModal();
+    });
+  }
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+</script>
+</body>
+</html>

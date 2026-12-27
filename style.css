@@ -67,10 +67,10 @@ nav a { padding: 9px 0; text-decoration: none; text-underline-offset: 6px; text-
 nav a:hover, nav a[aria-current] { text-decoration-line: underline; }
 .home { margin-right: auto; font: 400 32px/1 Forum, Georgia, serif; }
 
-/* Home, About and Contact each fill the screen with one scene. */
-.index, .about, .contact { min-height: max(100svh, 600px); text-align: center; }
-.index main, .about main, .contact main { padding: 0 var(--gutter) 60px; }
-.index p, .about p, .contact p { margin-inline: auto; }
+/* Home and Contact each fill the screen with one scene. */
+.index, .contact { min-height: max(100svh, 600px); text-align: center; }
+.index main, .contact main { padding: 0 var(--gutter) 60px; }
+.index p, .contact p { margin-inline: auto; }
 
 .index { background: linear-gradient(transparent 78%, var(--fog)), url(images/lake.webp) 56% 100% / cover #b4bbb9; }
 .index main { position: absolute; inset: 17% 0 auto; padding-bottom: 0; }
@@ -90,21 +90,17 @@ nav a:hover, nav a[aria-current] { text-decoration-line: underline; }
 @keyframes drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
 
 
-.about { background: url(images/forest.webp) 50% 100% / cover; }
-.about main { padding-top: clamp(60px, 20vh, 220px); }
-.about p { margin-block: 18px 0; max-width: 28em; }
-.about .lead { font-size: clamp(20px, 2.3vw, 26px); line-height: 1.4; max-width: 22em; }
-.about .button { margin-top: 30px; }
-
 .contact { background: url(images/dusk.webp) 63% 100% / cover #454f51; }
 .contact main { padding-top: clamp(30px, 8vh, 90px); }
 .contact p { margin-block: 12px 24px; font-size: 19px; }
 
-/* Projects and Interests open on a scene that fades into the page. */
-.projects { background: url(images/valley.webp) 50% 0 / auto clamp(440px, 41.7vw, 800px) no-repeat var(--fog); }
-.interests { background: url(images/moonrise.webp) 66% 0 / auto clamp(440px, 41.7vw, 800px) no-repeat var(--fog); }
-.projects main, .interests main { max-width: 1240px; margin: auto; padding: clamp(50px, 6vw, 110px) var(--gutter) 40px; }
-.projects article:first-of-type, .interests ul { margin-top: clamp(200px, 20vw, 380px); }
+/* Projects, Photos and Blog open on a scene that fades into the page. */
+.projects, .photos, .blog { background: 50% 0 / auto clamp(440px, 41.7vw, 800px) no-repeat var(--fog); }
+.projects { background-image: url(images/valley.webp); }
+.photos { background-image: url(images/moonrise.webp); }
+.blog { background-image: url(images/clearing.webp); }
+.projects main, .photos main, .blog main { max-width: 1240px; margin: auto; padding: clamp(50px, 6vw, 110px) var(--gutter) 40px; }
+.projects article:first-of-type, .gallery, .posts, .text { margin-top: clamp(200px, 20vw, 380px); }
 article {
   display: grid;
   grid-template-columns: 3fr 2fr;
@@ -118,16 +114,26 @@ article img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover;
 article p { margin-top: 12px; }
 
 
-.interests ul { list-style: none; margin-bottom: 0; padding: 0; }
-.interests li {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: baseline;
-  gap: 6px 40px;
-  padding: 22px 0;
-  border-top: 1px solid #12181a55;
-}
-.interests li:last-child { border-bottom: 1px solid #12181a55; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.4vw, 18px); margin-bottom: 0; padding: 0; list-style: none; }
+.gallery li { height: clamp(150px, 25vw, 320px); }
+.gallery .wide { grid-column: span 2; }
+.gallery button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; }
+dialog { max-width: 94vw; max-height: 94svh; padding: 0; border: 0; background: none; text-align: center; }
+dialog::backdrop { background: #12181aeb; }
+dialog img { max-height: 80svh; margin: auto; }
+dialog .button { margin: 14px 4px 6px; background: none; color: #e8ebe8; font: inherit; font-weight: 700; cursor: pointer; }
+dialog :focus-visible { outline-color: #e8ebe8; }
+
+.posts { margin-bottom: 0; padding: 0; list-style: none; }
+.posts li { display: grid; grid-template-columns: 1fr 3fr; align-items: baseline; gap: 6px 40px; padding: 26px 0; border-top: 1px solid #12181a55; }
+.posts li:last-child { border-bottom: 1px solid #12181a55; }
+.posts a { text-decoration-thickness: 1px; text-underline-offset: 7px; }
+.posts p { margin-top: 10px; }
+.post main, .post footer { max-width: calc(680px + 2 * var(--gutter)); }
+.text > * + * { margin-top: 22px; }
+.text h2 { margin-top: 40px; }
+.text img { height: auto; }
 
 footer { max-width: 1240px; margin: auto; padding: 40px var(--gutter) 70px; }
 footer a { display: inline-block; padding: 8px 0; font: 400 clamp(28px, 3.4vw, 40px)/1.1 Forum, Georgia, serif; text-underline-offset: 8px; text-decoration-thickness: 1px; }
@@ -135,8 +141,11 @@ footer a { display: inline-block; padding: 8px 0; font: 400 clamp(28px, 3.4vw, 4
 @media (max-width: 700px) {
   nav { justify-content: space-between; font-size: 16px; }
   .home { flex: 1 0 100%; text-align: left; }
-  .interests { background-position-x: 40%; }
-  article, article:nth-of-type(even), .interests li { grid-template-columns: 1fr; }
+  .photos { background-position-x: 40%; }
+  .blog { background-position-x: 15%; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .gallery li { height: 42vw; }
+  article, article:nth-of-type(even), .posts li { grid-template-columns: 1fr; }
   article:nth-of-type(even) img { order: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
