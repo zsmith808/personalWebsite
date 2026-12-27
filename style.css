@@ -72,12 +72,12 @@ nav a:hover, nav a[aria-current] { text-decoration-line: underline; }
 .index main, .about main, .contact main { padding: 0 var(--gutter) 60px; }
 .index p, .about p, .contact p { margin-inline: auto; }
 
-.index { background: url(images/lake.webp) 56% 100% / cover #b4bbb9; }
-.index main { padding-top: clamp(40px, 9vh, 110px); }
+.index { background: linear-gradient(transparent 78%, var(--fog)), url(images/lake.webp) 56% 100% / cover #b4bbb9; }
+.index main { position: absolute; inset: 17% 0 auto; padding-bottom: 0; }
 .index h1 { font-size: clamp(84px, 14vw, 168px); line-height: .95; }
 .index p { margin-block: 6px 24px; font-size: clamp(18px, 2vw, 23px); font-weight: 700; }
 .index h1, .index p, .index .button { position: relative; z-index: 1; }
-.mist { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mist { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 .mist img {
   position: absolute;
   left: -30%;
