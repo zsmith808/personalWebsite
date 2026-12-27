@@ -3,13 +3,16 @@
   color-scheme: light;
   --fog: #cdd0cd;
   --ink: #12181a;
-  --soft: #343d3f;
   --lamp: #f0b25c;
   --gutter: max(5vw, 20px);
 }
 
+/* Pages dissolve into each other where the browser supports it. */
+@view-transition { navigation: auto; }
+::view-transition-group(root) { animation-duration: .6s; }
+
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; background: var(--fog); }
+html { background: var(--fog); }
 body {
   margin: 0;
   position: relative;
@@ -27,15 +30,15 @@ body::after {
   pointer-events: none;
 }
 
-h1, h2, h3 { margin: 0; font-family: Forum, Georgia, serif; font-weight: 400; line-height: 1.05; }
-h2 { font-size: clamp(40px, 6vw, 64px); }
-h3 { font-size: clamp(28px, 3.4vw, 40px); }
+h1, h2 { margin: 0; font-family: Forum, Georgia, serif; font-weight: 400; line-height: 1.05; }
+h1 { font-size: clamp(44px, 7vw, 80px); }
+h2 { font-size: clamp(28px, 3.4vw, 40px); }
 p { margin: 0; max-width: 34em; text-wrap: pretty; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
-.note { margin-top: 10px; color: var(--soft); font-size: 15px; }
+.note { margin-top: 10px; font-size: 15px; }
 .button {
   display: inline-block;
   padding: 10px 26px;
@@ -49,34 +52,33 @@ a { color: inherit; }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 3; padding: 10px 16px; background: var(--ink); color: #fff; }
 .skip:focus { top: 16px; }
 
-/* Opening scene */
-.hero {
-  position: relative;
-  min-height: max(100svh, 560px);
-  overflow: hidden;
-  background: linear-gradient(transparent 78%, var(--fog)), url(images/lake.webp) 56% 100% / cover #b4bbb9;
-}
 nav {
   position: relative;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: clamp(14px, 3vw, 38px);
+  align-items: center;
+  column-gap: clamp(14px, 3vw, 38px);
   padding: 14px var(--gutter);
   font-weight: 700;
 }
 nav a { padding: 9px 0; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 2px; }
-nav a:hover { text-decoration-line: underline; }
-.title {
-  position: absolute;
-  inset: 17% 0 auto;
-  z-index: 1;
-  padding: 0 var(--gutter);
-  text-align: center;
-}
-.title h1 { font-size: clamp(84px, 14vw, 168px); line-height: .95; }
-.title p { margin: 6px auto 24px; font-size: clamp(18px, 2vw, 23px); font-weight: 700; }
-.mist {
+nav a:hover, nav a[aria-current] { text-decoration-line: underline; }
+.home { margin-right: auto; font: 400 32px/1 Forum, Georgia, serif; }
+
+/* Home, About and Contact each fill the screen with one scene. */
+.index, .about, .contact { min-height: max(100svh, 600px); text-align: center; }
+.index main, .about main, .contact main { padding: 0 var(--gutter) 60px; }
+.index p, .about p, .contact p { margin-inline: auto; }
+
+.index { background: url(images/lake.webp) 56% 100% / cover #b4bbb9; }
+.index main { padding-top: clamp(40px, 9vh, 110px); }
+.index h1 { font-size: clamp(84px, 14vw, 168px); line-height: .95; }
+.index p { margin-block: 6px 24px; font-size: clamp(18px, 2vw, 23px); font-weight: 700; }
+.index h1, .index p, .index .button { position: relative; z-index: 1; }
+.mist { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mist img {
   position: absolute;
   left: -30%;
   bottom: 16%;
@@ -87,19 +89,22 @@ nav a:hover { text-decoration-line: underline; }
 }
 @keyframes drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
 
-/* About, in a clearing */
-.about {
-  display: grid;
-  place-items: center;
-  min-height: max(100svh, 620px);
-  padding: 80px var(--gutter);
-  text-align: center;
-  background: url(images/forest.webp) 50% 50% / cover;
-}
-.about p { margin: 18px auto 0; max-width: 28em; }
-.about .lead { font-size: clamp(20px, 2.3vw, 26px); line-height: 1.4; max-width: 22em; }
 
-.projects, .interests { max-width: 1240px; margin: auto; padding: clamp(56px, 8vw, 110px) var(--gutter); }
+.about { background: url(images/forest.webp) 50% 100% / cover; }
+.about main { padding-top: clamp(60px, 20vh, 220px); }
+.about p { margin-block: 18px 0; max-width: 28em; }
+.about .lead { font-size: clamp(20px, 2.3vw, 26px); line-height: 1.4; max-width: 22em; }
+.about .button { margin-top: 30px; }
+
+.contact { background: url(images/dusk.webp) 63% 100% / cover #454f51; }
+.contact main { padding-top: clamp(30px, 8vh, 90px); }
+.contact p { margin-block: 12px 24px; font-size: 19px; }
+
+/* Projects and Interests open on a scene that fades into the page. */
+.projects { background: url(images/valley.webp) 50% 0 / auto clamp(440px, 41.7vw, 800px) no-repeat var(--fog); }
+.interests { background: url(images/moonrise.webp) 66% 0 / auto clamp(440px, 41.7vw, 800px) no-repeat var(--fog); }
+.projects main, .interests main { max-width: 1240px; margin: auto; padding: clamp(50px, 6vw, 110px) var(--gutter) 40px; }
+.projects article:first-of-type, .interests ul { margin-top: clamp(200px, 20vw, 380px); }
 article {
   display: grid;
   grid-template-columns: 3fr 2fr;
@@ -112,7 +117,8 @@ article:nth-of-type(even) img { order: 1; }
 article img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 article p { margin-top: 12px; }
 
-.interests ul { list-style: none; margin: clamp(28px, 4vw, 52px) 0 0; padding: 0; }
+
+.interests ul { list-style: none; margin-bottom: 0; padding: 0; }
 .interests li {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -123,25 +129,18 @@ article p { margin-top: 12px; }
 }
 .interests li:last-child { border-bottom: 1px solid #12181a55; }
 
-/* Contact, at the far shore after dark */
-.contact {
-  position: relative;
-  min-height: max(100svh, 640px);
-  padding: clamp(70px, 13vh, 130px) var(--gutter) 90px;
-  text-align: center;
-  background: linear-gradient(var(--fog), transparent 22%), url(images/dusk.webp) 63% 100% / cover #454f51;
-}
-.contact p { margin: 12px auto 24px; font-size: 19px; }
-.up { position: absolute; inset: auto 0 22px; margin: auto; width: max-content; padding: 10px; color: #e8ebe8; font-weight: 700; z-index: 1; }
-.up:focus-visible { outline-color: #e8ebe8; }
+footer { max-width: 1240px; margin: auto; padding: 40px var(--gutter) 70px; }
+footer a { display: inline-block; padding: 8px 0; font: 400 clamp(28px, 3.4vw, 40px)/1.1 Forum, Georgia, serif; text-underline-offset: 8px; text-decoration-thickness: 1px; }
 
 @media (max-width: 700px) {
   nav { justify-content: space-between; font-size: 16px; }
+  .home { flex: 1 0 100%; text-align: left; }
+  .interests { background-position-x: 40%; }
   article, article:nth-of-type(even), .interests li { grid-template-columns: 1fr; }
   article:nth-of-type(even) img { order: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .mist { animation: none; }
+  @view-transition { navigation: none; }
+  .mist img { animation: none; }
   .button { transition: none; }
 }

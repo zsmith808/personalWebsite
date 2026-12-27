@@ -234,6 +234,29 @@ def dusk():
     save(rgb, "dusk.webp")
 
 
+def banners():
+    """Wide scenes for the top of the Projects and Interests pages."""
+    w, h = 2400, 1000
+    s, r = Scene(w, h, .74, .97, 101), random.Random(6)
+    s.land(ridge(w, 560, 360, 21), .76, 6, (260, 640))
+    s.land(ridge(w, 720, 340, 38), .62, 4, (400, 800), trees(r, [(0, w, 60)], 30, 70))
+    s.mist(600, 110, .8, 102)
+    s.land(ridge(w, 860, 260, 27), .40, 2, (640, 930), trees(r, [(0, 900, 24), (1500, w, 24)], 90, 200))
+    s.mist(900, 130, .95, 103)
+    s.mist(1060, 150, 2.4, 104, .955)
+    save(s.colour(), "valley.webp")
+
+    s, r = Scene(w, h, .58, .95, 111), random.Random(17)
+    s.layer(lambda d: d.ellipse((1500, 170, 1730, 400), fill=255), .99, 2.5)
+    s.mist(390, 80, .7, 112, .84)
+    s.land(ridge(w, 660, 170, 44), .68, 5, (500, 720))
+    s.mist(650, 90, .8, 113)
+    s.land(ridge(w, 860, 130, 52), .34, 1.8, (760, 960), trees(r, [(0, 760, 24)], 90, 190) + trees(r, [(1800, w, 18)], 170, 360))
+    s.mist(900, 110, .9, 114)
+    s.mist(1060, 150, 2.4, 115, .955)
+    save(s.colour(), "moonrise.webp")
+
+
 def covers():
     """Three small scenes standing in for project pictures."""
     w, h = 1200, 900
@@ -289,4 +312,4 @@ def drifting_mist():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    lake(), forest(), dusk(), covers(), grain(), drifting_mist()
+    lake(), forest(), dusk(), banners(), covers(), grain(), drifting_mist()
